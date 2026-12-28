@@ -1,0 +1,17 @@
+# Only the code folder goes live; data/, tools/ and this file stay private.
+[build]
+  publish = "code"
+
+# Local preview script, not part of the website
+[[redirects]]
+  from = "/serve-local.ps1"
+  to = "/"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

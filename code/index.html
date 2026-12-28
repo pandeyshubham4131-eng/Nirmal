@@ -6,6 +6,11 @@
   <title>Nirmal Enterprises (EV Scooters & Bikes)</title>
   <meta name="description" content="Explore electric scooters and bikes in India. Book a test ride, compare range & specs, check easy EMI options, and enjoy authorized EV servicing." />
 
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nirmal Enterprises (EV Scooters &amp; Bikes)" />
+  <meta property="og:description" content="Compare electric scooters and bikes, check EMI options and book a test ride." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Cpath d='M17 5L7 18h8l-1 9 10-13h-8z' fill='white'/%3E%3C/svg%3E" />
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,10 +31,12 @@
               50: '#ecfdf5',
               100: '#d1fae5',
               200: '#a7f3d0',
+              300: '#6ee7b7',
               400: '#34d399',
               500: '#10b981',
               600: '#059669',
               700: '#047857',
+              800: '#065f46',
               900: '#064e3b',
             },
             slatex: {
@@ -46,9 +53,6 @@
       }
     };
   </script>
-
-  <!-- SheetJS for Excel (.xlsx / .csv) export -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 
   <style>
     :root {
@@ -235,7 +239,7 @@
           <!-- Compact Metrics -->
           <div class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-700/70 pt-6">
             <div>
-              <p class="font-display text-2xl font-extrabold text-white sm:text-3xl">195<span class="text-ev-400 text-lg"> km</span></p>
+              <p class="font-display text-2xl font-extrabold text-white sm:text-3xl">211<span class="text-ev-400 text-lg"> km</span></p>
               <p class="mt-0.5 text-xs text-slate-400">Max Range Options</p>
             </div>
             <div>
@@ -425,7 +429,7 @@
               Explore Electric Two-Wheelers
             </h2>
             <p class="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Compare ex-showroom prices, IDC range, top speed, charging time, and battery capacity. Sample Indian EV pricing shown — easily editable in the config array.
+              Compare ex-showroom prices, IDC range, top speed, charging time, and battery capacity. Contact us for the latest on-road price.
             </p>
           </div>
 
@@ -517,8 +521,8 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold text-slate-900">Excel & Google Sheets Ready</h3>
-                  <p class="mt-0.5 text-xs text-slate-500">Every submission is stored in the built-in lead tracker for Excel export and supports live Google Sheets sync.</p>
+                  <h3 class="text-sm font-bold text-slate-900">All Your Questions in One Place</h3>
+                  <p class="mt-0.5 text-xs text-slate-500">Ask about price, EMI, colours, test rides or servicing in a single enquiry.</p>
                 </div>
               </div>
             </div>
@@ -546,10 +550,6 @@
                   <h3 class="font-display text-lg font-bold text-slate-900">Customer Enquiry Form</h3>
                   <p class="text-xs text-slate-500">Fields marked <span class="text-rose-500">*</span> are required</p>
                 </div>
-                <span id="sync-status-pill" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-slate-200/70 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
-                  <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                  Demo Mode (Local Excel)
-                </span>
               </div>
 
               <!-- Confirmation View (shown after submit) -->
@@ -575,7 +575,10 @@
               </div>
 
               <!-- Actual Form -->
-              <form id="enquiry-form" class="p-6 sm:p-8 space-y-5" novalidate>
+              <form id="enquiry-form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="p-6 sm:p-8 space-y-5" novalidate>
+                <input type="hidden" name="form-name" value="enquiry" />
+                <input type="hidden" name="enquiryId" value="" />
+                <div class="hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></div>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <!-- Full Name -->
                   <div>
@@ -594,7 +597,7 @@
                     </label>
                     <div class="relative mt-1.5">
                       <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-xs font-bold text-slate-500">+91</span>
-                      <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" required autocomplete="tel-national" placeholder="9876543210"
+                      <input id="phone" name="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" placeholder="9876543210"
                         class="w-full rounded-xl border border-slate-300 bg-white pl-12 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-ev-500 focus:outline-none focus:ring-4 focus:ring-ev-500/15 transition" />
                     </div>
                     <p id="err-phone" class="mt-1 hidden text-xs font-medium text-rose-600"></p>
@@ -671,6 +674,10 @@
                       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                     </svg>
                   </button>
+                  <div id="submit-error" role="alert" class="mt-3 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
+                    <span id="submit-error-text"></span>
+                    <a id="submit-error-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="font-bold underline">Send it on WhatsApp instead</a>
+                  </div>
                   <p class="mt-2.5 text-center text-[11px] text-slate-500">
                     We respect your privacy. Your contact details are used solely to respond to your showroom enquiry.
                   </p>
@@ -765,24 +772,12 @@
               src="https://www.google.com/maps?q=Pune,Maharashtra&output=embed">
             </iframe>
           </div>
-          <p class="mt-2 text-[11px] text-slate-500">
-            Replace <code class="text-slate-300">mapEmbedUrl</code> inside <code class="text-slate-300">SHOWROOM_CONFIG</code> with your exact Google Maps embed link.
-          </p>
         </div>
       </div>
 
       <!-- Bottom Bar -->
       <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
         <p>© <span id="current-year"></span> <span data-config="showroomName">Nirmal Enterprises</span> (<span data-config="taglineShort">EV Scooters & Bikes</span>). All rights reserved.</p>
-        <div class="flex items-center gap-4">
-          <span>Shortcut: <kbd class="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300">Ctrl</kbd>+<kbd class="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300">Shift</kbd>+<kbd class="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300">A</kbd></span>
-          <button type="button" onclick="openAdminGate()" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-ev-400 transition-colors">
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-            Admin Portal (Leads & Catalog)
-          </button>
-        </div>
       </div>
     </div>
   </footer>
@@ -811,213 +806,6 @@
     </div>
   </div>
 
-  <!-- ==================== ADMIN PIN GATE MODAL ==================== -->
-  <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
-    <div class="modal-panel w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 id="pin-modal-title" class="font-display text-lg font-extrabold text-slate-900">Showroom Admin Portal</h3>
-        <button type="button" onclick="closeAdminGate()" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100" aria-label="Close">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-        </button>
-      </div>
-      <p class="mt-2 text-xs leading-relaxed text-slate-600">
-        Enter the showroom admin PIN to manage customer leads or upload your Vehicle Catalog Excel file.
-        <span class="block mt-1 text-slate-400">Demo PIN: <code class="font-bold text-slate-600">1234</code> (client-side only — use Google Sheets for secure live storage).</span>
-      </p>
-      <form id="admin-pin-form" class="mt-4 space-y-3">
-        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter PIN"
-          class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm tracking-widest focus:border-ev-500 focus:outline-none focus:ring-4 focus:ring-ev-500/15" />
-        <p id="admin-pin-error" class="hidden text-xs font-medium text-rose-600">Incorrect PIN. Please try again.</p>
-        <button type="submit" class="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-bold text-white hover:bg-slate-800 transition-colors">
-          Unlock Lead Dashboard
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== ADMIN PORTAL MODAL (LEADS + EXCEL VEHICLE CATALOG) ==================== -->
-  <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="admin-dash-title">
-    <div class="modal-panel flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
-      <!-- Header -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4 sm:px-6">
-        <div>
-          <h3 id="admin-dash-title" class="font-display text-lg font-extrabold text-slate-900">Showroom Admin Portal</h3>
-          <p class="text-xs text-slate-500">Export customer leads to Excel or upload an Excel file to update your vehicle catalog live.</p>
-        </div>
-        <button type="button" onclick="closeAdminDashboard()" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100">
-          Close
-        </button>
-      </div>
-
-      <!-- Tabs -->
-      <div class="flex items-center gap-2 border-b border-slate-200 bg-white px-5 pt-3 sm:px-6">
-        <button id="admin-tab-leads-btn" type="button" onclick="switchAdminTab('leads')"
-          class="admin-tab-btn border-b-2 border-ev-600 px-4 pb-2.5 text-xs font-bold text-ev-700 transition-colors">
-          Customer Leads
-        </button>
-        <button id="admin-tab-catalog-btn" type="button" onclick="switchAdminTab('catalog')"
-          class="admin-tab-btn border-b-2 border-transparent px-4 pb-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors">
-          Vehicle Catalog (Excel Upload)
-        </button>
-      </div>
-
-      <!-- TAB 1: LEADS PANEL -->
-      <div id="admin-panel-leads" class="flex min-h-0 flex-1 flex-col">
-        <!-- Toolbar -->
-        <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div class="flex flex-1 flex-wrap items-center gap-2.5">
-            <input id="admin-search" type="search" placeholder="Search name, phone, model..."
-              class="w-full sm:w-64 rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:border-ev-500 focus:outline-none focus:ring-2 focus:ring-ev-500/20" />
-            <select id="admin-type-filter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 focus:border-ev-500 focus:outline-none">
-              <option value="all">All Types</option>
-              <option value="Test Ride">Test Ride</option>
-              <option value="Price/EMI Quote">Price/EMI Quote</option>
-              <option value="General Enquiry">General Enquiry</option>
-              <option value="Service Booking">Service Booking</option>
-            </select>
-            <span id="admin-lead-count" class="rounded-full bg-ev-50 px-2.5 py-1 text-[11px] font-bold text-ev-700">0 Leads</span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="exportLeadsToExcel()" class="inline-flex items-center gap-1.5 rounded-xl bg-ev-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-ev-700 transition-colors">
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Export .xlsx
-            </button>
-            <button type="button" onclick="exportLeadsToCSV()" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
-              Export .csv
-            </button>
-            <button type="button" onclick="seedSampleLeads()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
-              + Demo Rows
-            </button>
-            <button type="button" onclick="clearAllLeads()" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors">
-              Clear All
-            </button>
-          </div>
-        </div>
-
-        <!-- Table -->
-        <div class="flex-1 overflow-auto px-5 py-4 sm:px-6">
-          <div class="overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
-              <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                <tr>
-                  <th class="px-3.5 py-3">Date & Time</th>
-                  <th class="px-3.5 py-3">Customer</th>
-                  <th class="px-3.5 py-3">Mobile</th>
-                  <th class="px-3.5 py-3">Model</th>
-                  <th class="px-3.5 py-3">Type</th>
-                  <th class="px-3.5 py-3">Pref. Date</th>
-                  <th class="px-3.5 py-3">Message</th>
-                  <th class="px-3.5 py-3 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="admin-leads-tbody" class="divide-y divide-slate-100 bg-white text-slate-700">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: VEHICLE CATALOG EXCEL UPLOAD PANEL -->
-      <div id="admin-panel-catalog" class="hidden min-h-0 flex-1 overflow-auto px-5 py-5 sm:px-6 space-y-5">
-        <!-- Status Banner -->
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs">
-          <div>
-            <span class="font-bold text-slate-900">Active Catalog Source:</span>
-            <span id="catalog-source-label" class="ml-1 rounded-full bg-slate-200 px-2.5 py-0.5 font-semibold text-slate-700">Built-in Defaults (6 Models)</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="downloadVehicleExcelTemplate()" class="inline-flex items-center gap-1.5 rounded-xl bg-ev-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-ev-700 transition-colors">
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download Excel Template (.xlsx)
-            </button>
-            <button type="button" onclick="downloadVehicleCSVTemplate()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
-              Download .csv
-            </button>
-          </div>
-        </div>
-
-        <!-- Upload Dropzone -->
-        <div id="catalog-dropzone" class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-6 text-center transition-colors hover:border-ev-400 hover:bg-ev-50/40">
-          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-ev-100 text-ev-700">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-          </div>
-          <h4 class="mt-3 font-display text-sm font-extrabold text-slate-900">Upload Your Updated Vehicle Excel File</h4>
-          <p class="mt-1 text-xs text-slate-500">Drag & drop a <code class="font-semibold text-slate-700">.xlsx</code>, <code class="font-semibold text-slate-700">.xls</code>, or <code class="font-semibold text-slate-700">.csv</code> file here, or choose from your device.</p>
-          <input id="catalog-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
-          <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-            <button type="button" onclick="document.getElementById('catalog-file-input').click()" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition-colors">
-              Choose Excel / CSV File
-            </button>
-            <button type="button" onclick="copyProductsJsCode()" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
-              Copy JS Code (for index.html)
-            </button>
-            <button type="button" onclick="resetCatalogToDefaults()" class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors">
-              Reset Defaults
-            </button>
-          </div>
-          <p id="catalog-upload-feedback" class="mt-3 hidden text-xs font-semibold"></p>
-        </div>
-
-        <!-- Import Preview (shown after choosing a valid file) -->
-        <div id="catalog-preview-wrap" class="hidden rounded-2xl border border-ev-200 bg-ev-50/40 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-ev-900">Import Preview</h4>
-              <p id="catalog-preview-summary" class="text-[11px] text-ev-800"></p>
-            </div>
-            <div class="flex gap-2">
-              <button type="button" onclick="cancelCatalogPreview()" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                Cancel
-              </button>
-              <button type="button" onclick="applyPendingCatalog()" class="rounded-xl bg-ev-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-ev-700 shadow-sm">
-                Apply to Website Now
-              </button>
-            </div>
-          </div>
-          <div class="overflow-x-auto rounded-xl border border-ev-200 bg-white">
-            <table class="min-w-full divide-y divide-slate-200 text-left text-[11px]">
-              <thead class="bg-slate-50 font-bold uppercase text-slate-600">
-                <tr>
-                  <th class="px-3 py-2">Brand / Model</th>
-                  <th class="px-3 py-2">Category</th>
-                  <th class="px-3 py-2">Price</th>
-                  <th class="px-3 py-2">Range</th>
-                  <th class="px-3 py-2">Speed</th>
-                  <th class="px-3 py-2">Charge</th>
-                  <th class="px-3 py-2">Battery</th>
-                  <th class="px-3 py-2">EMI</th>
-                </tr>
-              </thead>
-              <tbody id="catalog-preview-tbody" class="divide-y divide-slate-100 text-slate-700"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Column Format Reference -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-4">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">How Live Catalog Updates Work</h4>
-          <ul class="mt-2 space-y-1.5 text-xs text-slate-600 list-disc list-inside">
-            <li><strong>Instant Browser Update:</strong> Upload your edited Excel file above and click <em>Apply to Website Now</em>. Changes persist in this browser via <code class="text-slate-800">localStorage</code>.</li>
-            <li><strong>Make Changes Live for ALL Customers (Option A — No Coding):</strong> Upload your Excel template to <em>Google Sheets</em> → click <em>File → Share → Publish to web → CSV</em>, and paste that URL into <code class="text-slate-800">SHOWROOM_CONFIG.googleProductsCsvUrl</code>.</li>
-            <li><strong>Make Changes Permanent (Option B):</strong> Click <em>Copy JS Code</em> above and paste it over <code class="text-slate-800">DEFAULT_PRODUCTS</code> inside <code class="text-slate-800">index.html</code>.</li>
-          </ul>
-          <p class="mt-2.5 text-[11px] text-slate-500">
-            <strong>Formatting tips:</strong> Separate multiple <em>Image URLs</em> with <code class="text-slate-700">|</code> (pipe) or Alt+Enter new lines. Use <em>EMI Option</em> = <code class="text-slate-700">Yes</code> or <code class="text-slate-700">No</code> to enable/disable the EMI calculator for each vehicle. Separate multiple <em>Colors</em> with commas (<code class="text-slate-700">White, Black</code>) and multiple <em>Highlights</em> with <code class="text-slate-700">|</code> or new lines.
-          </p>
-        </div>
-      </div>
-
-      <!-- Security Note Footer -->
-      <div class="border-t border-slate-200 bg-amber-50/70 px-5 py-3 text-[11px] text-amber-900 sm:px-6">
-        <strong>Note:</strong> Client-side PIN protection is only for demo convenience and hiding the button from visitors. For live production customer data, connect <code class="font-semibold">googleScriptUrl</code> in <code class="font-semibold">SHOWROOM_CONFIG</code> to Google Sheets (accessible only with your Google account).
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-300"></div>
 
@@ -1041,12 +829,9 @@
       mapsLink: 'https://www.google.com/maps/search/?api=1&query=Pune,Maharashtra',
       mapEmbedUrl: 'https://www.google.com/maps?q=Pune,Maharashtra&output=embed',
 
-      // Demo Admin PIN for the hidden Lead View (Ctrl+Shift+A or footer link)
-      adminPin: '1234',
-
-      // Google Sheets Live Sync (Leads):
+      // Optional extra copy of each enquiry in Google Sheets (Netlify Forms is the main inbox):
       // Paste your deployed Google Apps Script Web App URL below (ends with /exec).
-      // Leave empty ('') to run in Local Demo Mode (saves to browser localStorage only).
+      // Leave empty ('') to use Netlify Forms only.
       googleScriptUrl: '',
 
       // Optional: Live Vehicle Catalog from Google Sheets (for ALL visitors!):
@@ -1057,7 +842,8 @@
 
     /* =====================================================================
        2. PRODUCT CATALOG (Edit prices, specs, colors, or image URLs here!)
-          OR update it visually inside Admin Portal -> Vehicle Catalog (Excel Upload).
+          OR open tools/catalog-admin.html on your computer, upload the Excel file, click the
+          copy-JS-code button and paste the result over DEFAULT_PRODUCTS below.
           Leave image: '' to show the sleek built-in studio EV illustration.
           Paste any image URL or local path (e.g. 'images/ola-s1.jpg') to display real photos.
        ===================================================================== */
@@ -1251,14 +1037,10 @@
     ];
 
     /* =====================================================================
-       4. HELPERS & STORAGE
+       4. HELPERS
        ===================================================================== */
-    const LEADS_STORAGE_KEY = 'ev_showroom_leads_v1';
-    const PRODUCTS_STORAGE_KEY = 'ev_showroom_products_v1';
     let currentFilter = 'all';
     let PRODUCTS = [...DEFAULT_PRODUCTS];
-    let catalogSource = 'defaults'; // 'defaults' | 'local-excel' | 'google-sheet'
-    let pendingImportedProducts = null;
 
     function formatINR(amount) {
       return '₹' + Number(amount).toLocaleString('en-IN');
@@ -1288,20 +1070,6 @@
         toast.classList.add('opacity-0', 'translate-y-4');
         toast.classList.remove('opacity-100', 'translate-y-0');
       }, 2800);
-    }
-
-    function getLeads() {
-      try {
-        const raw = localStorage.getItem(LEADS_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLeads(leads) {
-      localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(leads));
     }
 
     /* =====================================================================
@@ -1439,13 +1207,6 @@
         mapFrame.src = SHOWROOM_CONFIG.mapEmbedUrl;
       }
 
-      const syncPill = document.getElementById('sync-status-pill');
-      if (syncPill) {
-        if (SHOWROOM_CONFIG.googleScriptUrl.trim()) {
-          syncPill.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-ev-500"></span> Google Sheets Sync Active`;
-          syncPill.className = 'hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ev-50 px-2.5 py-1 text-[11px] font-semibold text-ev-700';
-        }
-      }
     }
 
     function getMaxRangeNumber(val) {
@@ -1894,7 +1655,7 @@
     }
 
     /* =====================================================================
-       8. ENQUIRY FORM VALIDATION, LOCAL STORAGE & GOOGLE SHEETS SYNC
+       8. ENQUIRY FORM VALIDATION & SUBMISSION (Netlify Forms)
        ===================================================================== */
     function setFieldError(id, msg) {
       const err = document.getElementById(`err-${id}`);
@@ -1910,10 +1671,18 @@
       }
     }
 
+    // Digits only, dropping a leading +91 / 91 / 0 from a pasted or autofilled number
+    function normalizePhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+      if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+      return digits;
+    }
+
     function validateEnquiryForm() {
       let valid = true;
       const fullName = document.getElementById('fullName').value.trim();
-      const phone = document.getElementById('phone').value.replace(/\D/g, '');
+      const phone = normalizePhone(document.getElementById('phone').value);
       const email = document.getElementById('email').value.trim();
       const model = document.getElementById('model').value;
 
@@ -1973,9 +1742,25 @@
         });
         return { synced: true };
       } catch (err) {
-        console.warn('Google Sheets sync failed (lead still saved locally):', err);
+        console.warn('Google Sheets copy failed:', err);
         return { synced: false, reason: 'network-error' };
       }
+    }
+
+    async function sendToNetlify(form, lead) {
+      if (['', 'localhost', '127.0.0.1'].includes(location.hostname)) {
+        throw new Error('Netlify Forms only works on the deployed site');
+      }
+      const data = new FormData(form);
+      data.set('enquiryId', lead.id);
+      data.set('phone', '+91 ' + lead.phone);
+      data.set('preferredDate', lead.preferredDate);
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString()
+      });
+      if (!res.ok) throw new Error('Form submission failed: ' + res.status);
     }
 
     function initEnquiryForm() {
@@ -1986,7 +1771,7 @@
       // Restrict phone input to digits only
       const phoneInput = document.getElementById('phone');
       phoneInput.addEventListener('input', () => {
-        phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        phoneInput.value = normalizePhone(phoneInput.value).slice(0, 12);
       });
 
       const form = document.getElementById('enquiry-form');
@@ -1999,6 +1784,7 @@
         const btnIcon = document.getElementById('submit-btn-icon');
         const spinner = document.getElementById('submit-spinner');
 
+        document.getElementById('submit-error').classList.add('hidden');
         submitBtn.disabled = true;
         btnText.textContent = 'Submitting...';
         btnIcon.classList.add('hidden');
@@ -2008,7 +1794,7 @@
           id: 'LEAD-' + Date.now(),
           timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
           fullName: document.getElementById('fullName').value.trim(),
-          phone: document.getElementById('phone').value.replace(/\D/g, ''),
+          phone: normalizePhone(document.getElementById('phone').value),
           email: document.getElementById('email').value.trim(),
           model: document.getElementById('model').value,
           enquiryType: document.getElementById('enquiryType').value,
@@ -2016,18 +1802,29 @@
           message: document.getElementById('message').value.trim()
         };
 
-        // 1. Always save locally for Admin Lead View & Excel export
-        const leads = getLeads();
-        leads.unshift(lead);
-        saveLeads(leads);
+        const resetButton = () => {
+          submitBtn.disabled = false;
+          btnText.textContent = 'Submit Enquiry';
+          btnIcon.classList.remove('hidden');
+          spinner.classList.add('hidden');
+        };
+        const waDetails = `\nName: ${lead.fullName}\nPhone: +91 ${lead.phone}\nModel: ${lead.model}\nType: ${lead.enquiryType}\nPreferred Date: ${lead.preferredDate}${lead.message ? '\nNote: ' + lead.message : ''}`;
 
-        // 2. Optionally sync to live Google Sheets
-        const syncResult = await syncLeadToGoogleSheets(lead);
+        // Only confirm to the customer once Netlify has accepted the enquiry
+        try {
+          await sendToNetlify(form, lead);
+        } catch (err) {
+          console.warn(err);
+          document.getElementById('submit-error-text').textContent = 'Sorry, your enquiry could not be sent. Please try again, or call us.';
+          document.getElementById('submit-error-whatsapp').href = buildWhatsAppUrl(`Hi ${SHOWROOM_CONFIG.showroomName}! I would like to make an enquiry.${waDetails}`);
+          document.getElementById('submit-error').classList.remove('hidden');
+          resetButton();
+          return;
+        }
+        syncLeadToGoogleSheets(lead); // optional extra copy, never blocks the customer
 
-        // Populate success card safely
-        document.getElementById('success-message-text').textContent = syncResult.synced
-          ? `Thank you, ${lead.fullName}! Your enquiry has been saved to our sheet and our team will call you on +91 ${lead.phone} shortly.`
-          : `Thank you, ${lead.fullName}! Your enquiry has been recorded and our team will call you on +91 ${lead.phone} shortly.`;
+        document.getElementById('success-message-text').textContent =
+          `Thank you, ${lead.fullName}! Your enquiry has been received and our team will call you on +91 ${lead.phone}.`;
 
         document.getElementById('success-summary').innerHTML = `
           <div><span class="font-bold text-slate-900">Enquiry ID:</span> ${escapeHtml(lead.id)}</div>
@@ -2036,17 +1833,13 @@
           <div><span class="font-bold text-slate-900">Preferred Date:</span> ${escapeHtml(lead.preferredDate)}</div>
         `;
 
-        const waMsg = `Hi ${SHOWROOM_CONFIG.showroomName}! I just submitted an enquiry.\nName: ${lead.fullName}\nPhone: +91 ${lead.phone}\nModel: ${lead.model}\nType: ${lead.enquiryType}\nPreferred Date: ${lead.preferredDate}${lead.message ? '\nNote: ' + lead.message : ''}`;
+        const waMsg = `Hi ${SHOWROOM_CONFIG.showroomName}! I just submitted an enquiry.${waDetails}`;
         document.getElementById('success-whatsapp-link').href = buildWhatsAppUrl(waMsg);
 
         form.classList.add('hidden');
         document.getElementById('form-success-card').classList.remove('hidden');
 
-        // Reset button state
-        submitBtn.disabled = false;
-        btnText.textContent = 'Submit Enquiry';
-        btnIcon.classList.remove('hidden');
-        spinner.classList.add('hidden');
+        resetButton();
 
         showToast('Enquiry submitted successfully!');
       });
@@ -2056,228 +1849,6 @@
       document.getElementById('enquiry-form').reset();
       document.getElementById('form-success-card').classList.add('hidden');
       document.getElementById('enquiry-form').classList.remove('hidden');
-    }
-
-    /* =====================================================================
-       9. ADMIN LEAD VIEW & EXCEL EXPORT (SheetJS + CSV Fallback)
-       ===================================================================== */
-    function openAdminGate() {
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('admin-pin-error').classList.add('hidden');
-      const modal = document.getElementById('admin-pin-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-    }
-
-    function closeAdminGate() {
-      const modal = document.getElementById('admin-pin-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openAdminDashboard(defaultTab = 'leads') {
-      renderAdminTable();
-      updateCatalogSourceBadge();
-      switchAdminTab(defaultTab);
-      const modal = document.getElementById('admin-dashboard-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function switchAdminTab(tab) {
-      const isLeads = tab !== 'catalog';
-      document.getElementById('admin-panel-leads').classList.toggle('hidden', !isLeads);
-      document.getElementById('admin-panel-catalog').classList.toggle('hidden', isLeads);
-
-      const leadsBtn = document.getElementById('admin-tab-leads-btn');
-      const catBtn = document.getElementById('admin-tab-catalog-btn');
-      leadsBtn.className = isLeads
-        ? 'admin-tab-btn border-b-2 border-ev-600 px-4 pb-2.5 text-xs font-bold text-ev-700 transition-colors'
-        : 'admin-tab-btn border-b-2 border-transparent px-4 pb-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors';
-      catBtn.className = !isLeads
-        ? 'admin-tab-btn border-b-2 border-ev-600 px-4 pb-2.5 text-xs font-bold text-ev-700 transition-colors'
-        : 'admin-tab-btn border-b-2 border-transparent px-4 pb-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors';
-    }
-
-    function closeAdminDashboard() {
-      const modal = document.getElementById('admin-dashboard-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    function getFilteredLeads() {
-      const q = (document.getElementById('admin-search').value || '').trim().toLowerCase();
-      const type = document.getElementById('admin-type-filter').value;
-      return getLeads().filter(l => {
-        if (type !== 'all' && l.enquiryType !== type) return false;
-        if (!q) return true;
-        return [l.fullName, l.phone, l.email, l.model, l.message, l.enquiryType]
-          .some(v => String(v || '').toLowerCase().includes(q));
-      });
-    }
-
-    function renderAdminTable() {
-      const tbody = document.getElementById('admin-leads-tbody');
-      const countBadge = document.getElementById('admin-lead-count');
-      const leads = getFilteredLeads();
-      countBadge.textContent = `${leads.length} ${leads.length === 1 ? 'Lead' : 'Leads'}`;
-
-      if (!leads.length) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="px-4 py-10 text-center text-xs text-slate-400">
-              No enquiries captured yet. Submit the Enquiry Form on the website or click <strong>+ Demo Rows</strong> to test Excel export.
-            </td>
-          </tr>`;
-        return;
-      }
-
-      tbody.innerHTML = leads.map(l => `
-        <tr class="hover:bg-slate-50/80">
-          <td class="whitespace-nowrap px-3.5 py-3 text-slate-500">${escapeHtml(l.timestamp)}</td>
-          <td class="px-3.5 py-3">
-            <p class="font-bold text-slate-900">${escapeHtml(l.fullName)}</p>
-            ${l.email ? `<p class="text-[11px] text-slate-500">${escapeHtml(l.email)}</p>` : ''}
-          </td>
-          <td class="whitespace-nowrap px-3.5 py-3 font-medium">
-            <a href="tel:+91${escapeHtml(l.phone)}" class="text-ev-700 hover:underline">+91 ${escapeHtml(l.phone)}</a>
-          </td>
-          <td class="px-3.5 py-3 max-w-[180px]">${escapeHtml(l.model)}</td>
-          <td class="whitespace-nowrap px-3.5 py-3">
-            <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">${escapeHtml(l.enquiryType)}</span>
-          </td>
-          <td class="whitespace-nowrap px-3.5 py-3 text-slate-600">${escapeHtml(l.preferredDate || 'Flexible')}</td>
-          <td class="px-3.5 py-3 max-w-[200px] text-slate-500">${escapeHtml(l.message || '—')}</td>
-          <td class="whitespace-nowrap px-3.5 py-3 text-right">
-            <button type="button" onclick="deleteLead('${escapeHtml(l.id)}')" class="rounded-lg px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">
-              Delete
-            </button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function deleteLead(id) {
-      const updated = getLeads().filter(l => l.id !== id);
-      saveLeads(updated);
-      renderAdminTable();
-      showToast('Lead removed.');
-    }
-
-    function clearAllLeads() {
-      const current = getLeads();
-      if (!current.length) return;
-      if (!confirm(`Delete all ${current.length} saved enquiries from this browser? Export to Excel first if needed.`)) return;
-      saveLeads([]);
-      renderAdminTable();
-      showToast('All local leads cleared.');
-    }
-
-    function seedSampleLeads() {
-      const existing = getLeads();
-      const samples = [
-        {
-          id: 'DEMO-' + (Date.now() + 1),
-          timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-          fullName: 'Amit Deshmukh',
-          phone: '9822012345',
-          email: 'amit.d@example.com',
-          model: 'Ola S1 Pro (Gen 2 • 4 kWh)',
-          enquiryType: 'Test Ride',
-          preferredDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
-          message: 'Looking for weekend morning test ride.'
-        },
-        {
-          id: 'DEMO-' + (Date.now() + 2),
-          timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-          fullName: 'Priya Kulkarni',
-          phone: '9765432109',
-          email: '',
-          model: 'TVS iQube S (3.4 kWh • Family EV)',
-          enquiryType: 'Price/EMI Quote',
-          preferredDate: 'Flexible',
-          message: 'Need 36-month EMI plan with ₹25,000 down payment.'
-        }
-      ];
-      saveLeads([...samples, ...existing]);
-      renderAdminTable();
-      showToast('Added 2 sample demo leads.');
-    }
-
-    function formatLeadsForSheet() {
-      return getFilteredLeads().map((l, idx) => ({
-        'S.No': idx + 1,
-        'Enquiry ID': l.id,
-        'Submitted At': l.timestamp,
-        'Full Name': l.fullName,
-        'Mobile Number': '+91 ' + l.phone,
-        'Email': l.email || '',
-        'Interested Model': l.model,
-        'Enquiry Type': l.enquiryType,
-        'Preferred Date': l.preferredDate || 'Flexible',
-        'Message': l.message || ''
-      }));
-    }
-
-    function exportLeadsToExcel() {
-      const rows = formatLeadsForSheet();
-      if (!rows.length) {
-        showToast('No leads to export yet.');
-        return;
-      }
-
-      if (typeof XLSX === 'undefined') {
-        showToast('SheetJS unavailable — exporting as CSV instead.');
-        exportLeadsToCSV();
-        return;
-      }
-
-      const ws = XLSX.utils.json_to_sheet(rows);
-      ws['!cols'] = [
-        { wch: 6 },  // S.No
-        { wch: 18 }, // Enquiry ID
-        { wch: 20 }, // Submitted At
-        { wch: 20 }, // Full Name
-        { wch: 16 }, // Mobile
-        { wch: 24 }, // Email
-        { wch: 30 }, // Model
-        { wch: 18 }, // Type
-        { wch: 14 }, // Pref Date
-        { wch: 34 }  // Message
-      ];
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'EV Enquiries');
-      const dateStamp = new Date().toISOString().split('T')[0];
-      XLSX.writeFile(wb, `EV-Showroom-Leads-${dateStamp}.xlsx`);
-      showToast(`Exported ${rows.length} leads to Excel (.xlsx)`);
-    }
-
-    function exportLeadsToCSV() {
-      const rows = formatLeadsForSheet();
-      if (!rows.length) {
-        showToast('No leads to export yet.');
-        return;
-      }
-
-      const headers = Object.keys(rows[0]);
-      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const csvLines = [
-        headers.map(csvEscape).join(','),
-        ...rows.map(r => headers.map(h => csvEscape(r[h])).join(','))
-      ];
-      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `EV-Showroom-Leads-${new Date().toISOString().split('T')[0]}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`Exported ${rows.length} leads to CSV.`);
     }
 
     /* =====================================================================
@@ -2320,161 +1891,30 @@
       }, { passive: true });
 
       // Close modals on backdrop click
-      ['product-modal', 'admin-pin-modal', 'admin-dashboard-modal'].forEach(id => {
+      ['product-modal'].forEach(id => {
         const el = document.getElementById(id);
         el.addEventListener('click', (e) => {
           if (e.target === el) {
-            if (id === 'product-modal') closeProductModal();
-            if (id === 'admin-pin-modal') closeAdminGate();
-            if (id === 'admin-dashboard-modal') closeAdminDashboard();
+            closeProductModal();
           }
         });
       });
 
-      // Escape key closes modals; Arrow keys browse modal gallery; Ctrl+Shift+A opens Admin Portal
+      // Escape key closes modals; Arrow keys browse modal gallery
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeProductModal();
-          closeAdminGate();
-          closeAdminDashboard();
         }
         const productModalOpen = !document.getElementById('product-modal').classList.contains('hidden');
         if (productModalOpen && e.key === 'ArrowLeft') stepModalGallery(-1);
         if (productModalOpen && e.key === 'ArrowRight') stepModalGallery(1);
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
-          e.preventDefault();
-          openAdminGate();
-        }
       });
 
-      // Admin PIN submission
-      document.getElementById('admin-pin-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const pin = document.getElementById('admin-pin-input').value.trim();
-        if (pin === String(SHOWROOM_CONFIG.adminPin)) {
-          closeAdminGate();
-          openAdminDashboard();
-        } else {
-          document.getElementById('admin-pin-error').classList.remove('hidden');
-        }
-      });
-
-      // Admin live search & filter
-      document.getElementById('admin-search').addEventListener('input', renderAdminTable);
-      document.getElementById('admin-type-filter').addEventListener('change', renderAdminTable);
-
-      // Excel vehicle catalog upload & drag-drop
-      initCatalogUploader();
     }
 
     /* =====================================================================
-       9B. VEHICLE CATALOG EXCEL TEMPLATE, IMPORT & GOOGLE SHEETS CSV SYNC
+       9. OPTIONAL LIVE CATALOG FROM GOOGLE SHEETS CSV
        ===================================================================== */
-    const VEHICLE_TEMPLATE_HEADERS = [
-      'ID',
-      'Brand',
-      'Model Name',
-      'Variant',
-      'Category',
-      'Ex-Showroom Price',
-      'Range (km)',
-      'Top Speed (km/h)',
-      'Charging Time (hrs)',
-      'Battery (kWh)',
-      'Badge',
-      'Image URL',
-      'Colors',
-      'Highlights',
-      'Accent Color',
-      'Body Tint',
-      'EMI Option'
-    ];
-
-    function productsToSheetRows(list) {
-      return list.map(p => ({
-        'ID': p.id || '',
-        'Brand': p.brand || '',
-        'Model Name': p.name || '',
-        'Variant': p.variant || '',
-        'Category': p.category || 'scooter',
-        'Ex-Showroom Price': p.price || 0,
-        'Range (km)': p.rangeKm || 0,
-        'Top Speed (km/h)': p.topSpeedKmh || 0,
-        'Charging Time (hrs)': p.chargingTimeHrs || 0,
-        'Battery (kWh)': p.batteryKwh || 0,
-        'Badge': p.badge || '',
-        'Image URL': getProductImages(p).join(' | '),
-        'Colors': Array.isArray(p.colors) ? p.colors.join(', ') : '',
-        'Highlights': Array.isArray(p.highlights) ? p.highlights.join(' | ') : '',
-        'Accent Color': p.accent || '#10b981',
-        'Body Tint': p.bodyTint || '#e2e8f0',
-        'EMI Option': isEmiEnabled(p) ? 'Yes' : 'No'
-      }));
-    }
-
-    function downloadVehicleExcelTemplate() {
-      const rows = productsToSheetRows(PRODUCTS);
-      if (typeof XLSX === 'undefined') {
-        showToast('SheetJS unavailable — downloading CSV template instead.');
-        downloadVehicleCSVTemplate();
-        return;
-      }
-
-      const ws = XLSX.utils.json_to_sheet(rows, { header: VEHICLE_TEMPLATE_HEADERS });
-      ws['!cols'] = [
-        { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 24 }, { wch: 12 },
-        { wch: 18 }, { wch: 12 }, { wch: 16 }, { wch: 18 }, { wch: 14 },
-        { wch: 18 }, { wch: 30 }, { wch: 34 }, { wch: 48 }, { wch: 14 }, { wch: 14 }, { wch: 12 }
-      ];
-
-      const instructions = [
-        { 'Column': 'ID', 'Required?': 'No (auto-generated)', 'Format / Example': 'ola-s1-pro (lowercase, dashes only)' },
-        { 'Column': 'Brand', 'Required?': 'Yes', 'Format / Example': 'Ola Electric, Ather Energy, TVS Motor' },
-        { 'Column': 'Model Name', 'Required?': 'Yes', 'Format / Example': 'Ola S1 Pro' },
-        { 'Column': 'Variant', 'Required?': 'No', 'Format / Example': 'Gen 2 • 4 kWh' },
-        { 'Column': 'Category', 'Required?': 'Yes', 'Format / Example': 'scooter OR bike' },
-        { 'Column': 'Ex-Showroom Price', 'Required?': 'Yes', 'Format / Example': '129999 (number only, ₹ and commas auto-cleaned)' },
-        { 'Column': 'Range (km)', 'Required?': 'Yes', 'Format / Example': '195' },
-        { 'Column': 'Top Speed (km/h)', 'Required?': 'Yes', 'Format / Example': '120' },
-        { 'Column': 'Charging Time (hrs)', 'Required?': 'Yes', 'Format / Example': '6.5' },
-        { 'Column': 'Battery (kWh)', 'Required?': 'Yes', 'Format / Example': '4.0' },
-        { 'Column': 'Badge', 'Required?': 'No', 'Format / Example': 'Best Seller, New Launch, High Range' },
-        { 'Column': 'Image URL', 'Required?': 'No', 'Format / Example': 'Multiple allowed! Separate with | (pipe) or Alt+Enter new line. Blank = built-in SVG' },
-        { 'Column': 'Colors', 'Required?': 'No', 'Format / Example': 'Comma-separated: Matte White, Jet Black, Emerald' },
-        { 'Column': 'Highlights', 'Required?': 'No', 'Format / Example': 'Separate with | (pipe) or Alt+Enter new line' },
-        { 'Column': 'Accent Color', 'Required?': 'No', 'Format / Example': 'Hex code for SVG highlight e.g. #10b981' },
-        { 'Column': 'Body Tint', 'Required?': 'No', 'Format / Example': 'Hex code for SVG body e.g. #e2e8f0 or #0f172a' },
-        { 'Column': 'EMI Option', 'Required?': 'No (default: Yes)', 'Format / Example': 'Yes / No (also accepts Enabled/Disabled, True/False, 1/0)' }
-      ];
-      const wsInfo = XLSX.utils.json_to_sheet(instructions);
-      wsInfo['!cols'] = [{ wch: 22 }, { wch: 22 }, { wch: 56 }];
-
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Vehicles');
-      XLSX.utils.book_append_sheet(wb, wsInfo, 'Instructions');
-      XLSX.writeFile(wb, 'EV-Vehicle-Catalog-Template.xlsx');
-      showToast('Downloaded EV-Vehicle-Catalog-Template.xlsx');
-    }
-
-    function downloadVehicleCSVTemplate() {
-      const rows = productsToSheetRows(PRODUCTS);
-      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = [
-        VEHICLE_TEMPLATE_HEADERS.map(csvEscape).join(','),
-        ...rows.map(r => VEHICLE_TEMPLATE_HEADERS.map(h => csvEscape(r[h])).join(','))
-      ];
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'EV-Vehicle-Catalog-Template.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Downloaded EV-Vehicle-Catalog-Template.csv');
-    }
-
     function normalizeHeaderKey(key) {
       return String(key || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     }
@@ -2607,164 +2047,22 @@
       return { parsed, skipped };
     }
 
-    function setCatalogFeedback(message, isError = false) {
-      const el = document.getElementById('catalog-upload-feedback');
-      el.textContent = message;
-      el.className = `mt-3 text-xs font-semibold ${isError ? 'text-rose-600' : 'text-ev-700'}`;
-      el.classList.remove('hidden');
-    }
-
-    function handleCatalogFile(file) {
-      if (!file) return;
-      if (typeof XLSX === 'undefined') {
-        setCatalogFeedback('SheetJS library did not load (check internet connection). CSV parsing requires it for .xlsx files.', true);
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        try {
-          const data = new Uint8Array(evt.target.result);
-          let workbook;
-          if (/\.csv$/i.test(file.name)) {
-            let csvText;
-            try {
-              csvText = new TextDecoder('utf-8', { fatal: true }).decode(data);
-            } catch {
-              // Handle Windows-1252 / ANSI CSVs saved by Microsoft Excel
-              csvText = new TextDecoder('windows-1252').decode(data);
-            }
-            workbook = XLSX.read(csvText, { type: 'string' });
-          } else {
-            workbook = XLSX.read(data, { type: 'array' });
-          }
-          const firstSheetName = workbook.SheetNames.find(n => n.toLowerCase() === 'vehicles') || workbook.SheetNames[0];
-          const sheet = workbook.Sheets[firstSheetName];
-          const rawRows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-
-          const { parsed, skipped } = normalizeCatalogRows(rawRows);
-          if (!parsed.length) {
-            setCatalogFeedback('No valid vehicle rows found. Make sure your file has "Model Name" and "Ex-Showroom Price" columns.', true);
-            document.getElementById('catalog-preview-wrap').classList.add('hidden');
-            pendingImportedProducts = null;
-            return;
-          }
-
-          pendingImportedProducts = parsed;
-          const summaryParts = [`Found ${parsed.length} valid ${parsed.length === 1 ? 'vehicle' : 'vehicles'} in sheet "${firstSheetName}"`];
-          if (skipped.length) summaryParts.push(`${skipped.length} skipped (${skipped[0]})`);
-          document.getElementById('catalog-preview-summary').textContent = summaryParts.join(' • ');
-
-          document.getElementById('catalog-preview-tbody').innerHTML = parsed.map(p => {
-            const imgCount = getProductImages(p).length;
-            const photoTag = imgCount > 0
-              ? `<span class="ml-1.5 rounded-full bg-ev-100 px-1.5 py-0.5 text-[9px] font-bold text-ev-800">${imgCount} ${imgCount === 1 ? 'photo' : 'photos'}</span>`
-              : `<span class="ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold text-slate-500">SVG</span>`;
-            return `
-            <tr>
-              <td class="px-3 py-2 font-semibold text-slate-900">${escapeHtml(p.brand)} — ${escapeHtml(p.name)} <span class="font-normal text-slate-500">(${escapeHtml(p.variant)})</span>${photoTag}</td>
-              <td class="px-3 py-2 capitalize">${escapeHtml(p.category)}</td>
-              <td class="px-3 py-2 font-semibold">${formatINR(p.price)}</td>
-              <td class="px-3 py-2">${escapeHtml(p.rangeKm)} km</td>
-              <td class="px-3 py-2">${escapeHtml(p.topSpeedKmh)} km/h</td>
-              <td class="px-3 py-2">${escapeHtml(formatChargeTime(p.chargingTimeHrs))}</td>
-              <td class="px-3 py-2">${escapeHtml(p.batteryKwh)} kWh</td>
-              <td class="px-3 py-2">
-                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${isEmiEnabled(p) ? 'bg-ev-100 text-ev-800' : 'bg-slate-200 text-slate-600'}">${isEmiEnabled(p) ? 'Yes' : 'No'}</span>
-              </td>
-            </tr>`;
-          }).join('');
-
-          document.getElementById('catalog-preview-wrap').classList.remove('hidden');
-          setCatalogFeedback(`Ready to apply ${parsed.length} models from "${file.name}". Review the preview below and click "Apply to Website Now".`);
-        } catch (err) {
-          console.error(err);
-          setCatalogFeedback('Could not read file. Please upload a valid .xlsx, .xls, or .csv file using our template.', true);
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function applyPendingCatalog() {
-      if (!pendingImportedProducts || !pendingImportedProducts.length) return;
-      PRODUCTS = pendingImportedProducts;
-      pendingImportedProducts = null;
-      catalogSource = 'local-excel';
-      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(PRODUCTS));
-      document.getElementById('catalog-preview-wrap').classList.add('hidden');
-      document.getElementById('catalog-file-input').value = '';
-      renderCatalog();
-      populateModelDropdown();
-      updateCatalogSourceBadge();
-      setCatalogFeedback(`Updated website with ${PRODUCTS.length} vehicles! Saved in this browser.`);
-      showToast(`Catalog updated (${PRODUCTS.length} models)!`);
-    }
-
-    function cancelCatalogPreview() {
-      pendingImportedProducts = null;
-      document.getElementById('catalog-preview-wrap').classList.add('hidden');
-      document.getElementById('catalog-file-input').value = '';
-      document.getElementById('catalog-upload-feedback').classList.add('hidden');
-    }
-
-    function resetCatalogToDefaults() {
-      if (!confirm('Reset the vehicle catalog back to the built-in default models?')) return;
-      localStorage.removeItem(PRODUCTS_STORAGE_KEY);
-      PRODUCTS = [...DEFAULT_PRODUCTS];
-      catalogSource = 'defaults';
-      pendingImportedProducts = null;
-      document.getElementById('catalog-preview-wrap').classList.add('hidden');
-      renderCatalog();
-      populateModelDropdown();
-      updateCatalogSourceBadge();
-      setCatalogFeedback('Catalog reset to built-in default models.');
-      showToast('Reset to default vehicle catalog.');
-    }
-
-    function copyProductsJsCode() {
-      const code = `const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 2)};`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code)
-          .then(() => showToast('Copied DEFAULT_PRODUCTS JS code to clipboard!'))
-          .catch(() => prompt('Copy this code and replace DEFAULT_PRODUCTS in index.html:', code));
-      } else {
-        prompt('Copy this code and replace DEFAULT_PRODUCTS in index.html:', code);
-      }
-    }
-
-    function updateCatalogSourceBadge() {
-      const badge = document.getElementById('catalog-source-label');
-      if (!badge) return;
-      if (catalogSource === 'google-sheet') {
-        badge.textContent = `Google Sheets Live CSV (${PRODUCTS.length} Models)`;
-        badge.className = 'ml-1 rounded-full bg-ev-100 px-2.5 py-0.5 font-semibold text-ev-800';
-      } else if (catalogSource === 'local-excel') {
-        badge.textContent = `Imported Excel File (${PRODUCTS.length} Models)`;
-        badge.className = 'ml-1 rounded-full bg-sky-100 px-2.5 py-0.5 font-semibold text-sky-800';
-      } else {
-        badge.textContent = `Built-in Defaults (${PRODUCTS.length} Models)`;
-        badge.className = 'ml-1 rounded-full bg-slate-200 px-2.5 py-0.5 font-semibold text-slate-700';
-      }
-    }
-
-    function loadSavedLocalProducts() {
-      try {
-        const raw = localStorage.getItem(PRODUCTS_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          PRODUCTS = parsed;
-          catalogSource = 'local-excel';
-        }
-      } catch {
-        // Ignore corrupted cache
-      }
+    // SheetJS is large, so it is only downloaded when a live catalog URL is configured
+    function loadSheetJs() {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('SheetJS failed to load'));
+        document.head.appendChild(script);
+      });
     }
 
     async function loadGoogleSheetProducts() {
       const url = (SHOWROOM_CONFIG.googleProductsCsvUrl || '').trim();
-      if (!url || typeof XLSX === 'undefined') return;
+      if (!url) return;
       try {
+        await loadSheetJs();
         const res = await fetch(url);
         if (!res.ok) return;
         const csvText = await res.text();
@@ -2774,48 +2072,16 @@
         const { parsed } = normalizeCatalogRows(rawRows);
         if (parsed.length > 0) {
           PRODUCTS = parsed;
-          catalogSource = 'google-sheet';
           renderCatalog();
           populateModelDropdown();
-          updateCatalogSourceBadge();
         }
       } catch (err) {
         console.warn('Could not fetch Google Sheets catalog CSV:', err);
       }
     }
 
-    function initCatalogUploader() {
-      const fileInput = document.getElementById('catalog-file-input');
-      const dropzone = document.getElementById('catalog-dropzone');
-
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file) handleCatalogFile(file);
-      });
-
-      ['dragenter', 'dragover'].forEach(ev => {
-        dropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          dropzone.classList.add('border-ev-500', 'bg-ev-50');
-        });
-      });
-
-      ['dragleave', 'drop'].forEach(ev => {
-        dropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          dropzone.classList.remove('border-ev-500', 'bg-ev-50');
-        });
-      });
-
-      dropzone.addEventListener('drop', (e) => {
-        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) handleCatalogFile(file);
-      });
-    }
-
     // Boot application
     document.addEventListener('DOMContentLoaded', () => {
-      loadSavedLocalProducts();
       applyShowroomConfig();
       renderCatalog();
       renderServices();
@@ -2823,7 +2089,6 @@
       initFilters();
       initEnquiryForm();
       initUIEvents();
-      // Attempt live Google Sheet catalog sync after SheetJS (defer) is ready
       loadGoogleSheetProducts();
     });
   </script>
